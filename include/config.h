@@ -17,7 +17,7 @@
 /* Hysteresis thresholds in ADC counts above the auto-tared baseline (0..1023). */
 #define SENSOR_PLACE_THRESHOLD    60
 #define SENSOR_LIFT_THRESHOLD     30
-#define SENSOR_DEBOUNCE_MS        35UL
+#define SENSOR_DEBOUNCE_MS        45UL
 
 /* Slow zero-drift tracking when idle and empty */
 #define SENSOR_DRIFT_BAND         8

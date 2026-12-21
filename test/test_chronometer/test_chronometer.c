@@ -6,7 +6,7 @@ static chronometer_config_t default_cfg(void) {
     chronometer_config_t cfg = {
         .place_threshold   = 60,
         .lift_threshold    = 30,
-        .debounce_ms       = 35UL,
+        .debounce_ms       = 45UL,
         .drift_band        = 8,
         .drift_interval_ms = 500UL,
         .rises_on_load     = true
@@ -86,7 +86,7 @@ static void test_debounce_rejects_short_glitches(void) {
     t = feed_samples(&c, 100U, t, 40U, 5UL);
     TEST_ASSERT_EQUAL(CHRONO_STATE_RUNNING, c.state);
 
-    /* Inject a 20 ms spike (< 35 ms debounce), then return to empty */
+    /* Inject a strong 20 ms knock (tail stays above threshold ~35 ms after EMA < 45 ms debounce) */
     t = feed_samples(&c, 400U, t, 4U, 5UL);
     t = feed_samples(&c, 100U, t, 20U, 5UL);
     TEST_ASSERT_EQUAL(CHRONO_STATE_RUNNING, c.state);
