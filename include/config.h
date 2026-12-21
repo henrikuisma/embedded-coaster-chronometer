@@ -11,7 +11,7 @@
 /* --- Analog Force Sensor (RFP602 + Breakout AO -> ADC0 / A0) --- */
 #define SENSOR_ADC_CHANNEL        0U
 /* Set to 1 if AO voltage rises with load, 0 if AO voltage drops with load. */
-#define SENSOR_RISES_ON_LOAD      1
+#define SENSOR_RISES_ON_LOAD      0
 #define SENSOR_OVERSAMPLES        4U
 
 /* Hysteresis thresholds in ADC counts above the auto-tared baseline (0..1023). */
