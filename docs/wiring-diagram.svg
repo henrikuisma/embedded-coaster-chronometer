@@ -1,0 +1,361 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="52 36 964 572" width="964" height="572" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace">
+  <defs>
+    <style>
+      .sheet-bg { fill: #ffffff; }
+      .section-box { fill: none; stroke: #336699; stroke-width: 1; stroke-dasharray: 6 4; }
+      .section-title { font-size: 11px; font-weight: 700; fill: #336699; font-family: ui-sans-serif, -apple-system, sans-serif; }
+
+      .body { fill: #ffffc2; stroke: #840000; stroke-width: 1.8; }
+      .body-inner { fill: #f5f5dc; stroke: #840000; stroke-width: 1; stroke-dasharray: 4 3; }
+      .pin-stub { fill: none; stroke: #840000; stroke-width: 1.5; stroke-linecap: round; }
+      .pin-num { font-size: 9.5px; fill: #840000; }
+      .pin-name { font-size: 10.5px; fill: #006464; }
+      .ref { font-size: 12px; font-weight: 700; fill: #006464; }
+      .val { font-size: 11px; fill: #006464; }
+      .sub-note { font-size: 9.5px; fill: #475569; font-family: ui-sans-serif, -apple-system, sans-serif; }
+
+      .wire { fill: none; stroke: #008400; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-internal { fill: none; stroke: #840000; stroke-width: 1; stroke-dasharray: 3 3; }
+      .junction { fill: #008400; }
+      .net-label { font-size: 10.5px; font-weight: 700; fill: #0f172a; }
+      .pwr-sym { fill: none; stroke: #840000; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .pwr-text { font-size: 10.5px; font-weight: 700; fill: #006464; }
+      .nc { fill: none; stroke: #000084; stroke-width: 1.4; stroke-linecap: round; }
+    </style>
+
+    <!-- Reusable KiCad GND symbol (origin at connection point 0,0) -->
+    <g id="sym-gnd">
+      <line x1="0" y1="0" x2="0" y2="12" class="pwr-sym"/>
+      <polygon points="-10,12 10,12 0,23" fill="none" stroke="#840000" stroke-width="1.5" stroke-linejoin="round"/>
+      <text x="0" y="35" text-anchor="middle" class="pwr-text">GND</text>
+    </g>
+
+    <!-- Reusable KiCad +5V power symbol (origin at connection point 0,0) -->
+    <g id="sym-5v">
+      <line x1="0" y1="0" x2="0" y2="-14" class="pwr-sym"/>
+      <polyline points="-6,-8 0,-15 6,-8" class="pwr-sym"/>
+      <text x="0" y="-20" text-anchor="middle" class="pwr-text">+5V</text>
+    </g>
+
+    <!-- Reusable KiCad No-Connect blue X marker (origin at pin tip 0,0) -->
+    <g id="sym-nc">
+      <line x1="-3.5" y1="-3.5" x2="3.5" y2="3.5" class="nc"/>
+      <line x1="-3.5" y1="3.5" x2="3.5" y2="-3.5" class="nc"/>
+    </g>
+  </defs>
+
+  <!-- Clean white background for light & dark themes -->
+  <rect x="52" y="36" width="964" height="572" rx="8" class="sheet-bg"/>
+
+  <!-- ==================== SECTION FRAMES ==================== -->
+  <rect x="508" y="62" width="480" height="240" rx="2" class="section-box"/>
+  <text x="518" y="79" class="section-title">Power Supply (2×CR2032, 6 V Nominal)</text>
+
+  <rect x="508" y="324" width="480" height="258" rx="2" class="section-box"/>
+  <text x="518" y="341" class="section-title">Force Sensor Front-End (Analog Output Mode)</text>
+
+  <!-- ==================== WIRES & POWER NETS ==================== -->
+  <!-- U1 Pin 4 (GND) -> GND symbol -->
+  <polyline points="122,226 92,226 92,246" class="wire"/>
+  <use href="#sym-gnd" x="92" y="246"/>
+
+  <!-- U1 Pin 30 (VIN) -> SW1 Pin 1 -->
+  <line x1="398" y1="136" x2="540" y2="136" class="wire"/>
+  <text x="453" y="130" text-anchor="middle" class="net-label">VBAT_SW</text>
+
+  <!-- SW1 Pin 2 -> BT1 Pin 1 (+) -->
+  <polyline points="632,136 742,136 742,150" class="wire"/>
+  <text x="687" y="130" text-anchor="middle" class="net-label">+6V_BAT</text>
+
+  <!-- BT1 Pin 2 (-) -> GND symbol -->
+  <line x1="742" y1="234" x2="742" y2="250" class="wire"/>
+  <use href="#sym-gnd" x="742" y="250"/>
+
+  <!-- U1 Pin 29 (GND) -> GND symbol -->
+  <polyline points="398,166 430,166 430,178" class="wire"/>
+  <use href="#sym-gnd" x="430" y="178"/>
+
+  <!-- U1 Pin 27 (+5V) -> U2 Pin 3 (VCC), with +5V power flag -->
+  <polyline points="398,226 486,226 486,396 548,396" class="wire"/>
+  <circle cx="486" cy="226" r="3" class="junction"/>
+  <use href="#sym-5v" x="486" y="226"/>
+
+  <!-- U1 Pin 19 (A0) -> U2 Pin 6 (AO) [ANALOG SIGNAL] -->
+  <line x1="398" y1="466" x2="548" y2="466" class="wire"/>
+  <text x="453" y="460" text-anchor="middle" class="net-label">SENSOR_AO</text>
+
+  <!-- U2 Pin 4 (GND) -> GND symbol -->
+  <polyline points="548,501 528,501 528,522" class="wire"/>
+  <use href="#sym-gnd" x="528" y="522"/>
+
+  <!-- U2 Pin 1 (IN1) -> R1 Pin 1 -->
+  <polyline points="772,414 876,414 876,424" class="wire"/>
+  <text x="822" y="408" text-anchor="middle" class="net-label">FSR_1</text>
+
+  <!-- U2 Pin 2 (IN2) -> R1 Pin 2 -->
+  <polyline points="772,488 876,488 876,478" class="wire"/>
+  <text x="822" y="482" text-anchor="middle" class="net-label">FSR_2</text>
+
+  <!-- ==================== U1: ARDUINO NANO V3 (MCU_Module:Arduino_Nano_v3.x) ==================== -->
+  <g id="u1-nano">
+    <text x="148" y="84" class="ref">U1</text>
+    <text x="148" y="99" class="val">Arduino_Nano_v3.x (0.91&quot; OLED)</text>
+
+    <rect x="148" y="108" width="224" height="474" class="body"/>
+
+    <!-- Onboard 0.91" SSD1306 OLED internal sub-block -->
+    <rect x="216" y="268" width="84" height="114" class="body-inner"/>
+    <text x="258" y="302" text-anchor="middle" class="ref" font-size="10.5">0.91&quot; OLED</text>
+    <text x="258" y="317" text-anchor="middle" class="sub-note">SSD1306</text>
+    <text x="258" y="331" text-anchor="middle" class="sub-note">128×32</text>
+    <text x="258" y="346" text-anchor="middle" class="sub-note">I2C 0x3C</text>
+    <text x="258" y="362" text-anchor="middle" class="sub-note">(onboard)</text>
+    <!-- Internal I2C trace hints to A5/SCL and A4/SDA -->
+    <line x1="300" y1="316" x2="316" y2="316" class="wire-internal"/>
+    <line x1="300" y1="346" x2="316" y2="346" class="wire-internal"/>
+
+    <!-- LEFT PINS 1..15 -->
+    <line x1="122" y1="136" x2="148" y2="136" class="pin-stub"/>
+    <text x="135" y="132" text-anchor="middle" class="pin-num">1</text>
+    <text x="155" y="140" class="pin-name">D1/TX</text>
+    <use href="#sym-nc" x="122" y="136"/>
+
+    <line x1="122" y1="166" x2="148" y2="166" class="pin-stub"/>
+    <text x="135" y="162" text-anchor="middle" class="pin-num">2</text>
+    <text x="155" y="170" class="pin-name">D0/RX</text>
+    <use href="#sym-nc" x="122" y="166"/>
+
+    <line x1="122" y1="196" x2="148" y2="196" class="pin-stub"/>
+    <text x="135" y="192" text-anchor="middle" class="pin-num">3</text>
+    <text x="155" y="200" class="pin-name" text-decoration="overline">RESET</text>
+    <use href="#sym-nc" x="122" y="196"/>
+
+    <line x1="122" y1="226" x2="148" y2="226" class="pin-stub"/>
+    <text x="135" y="222" text-anchor="middle" class="pin-num">4</text>
+    <text x="155" y="230" class="pin-name">GND</text>
+
+    <line x1="122" y1="256" x2="148" y2="256" class="pin-stub"/>
+    <text x="135" y="252" text-anchor="middle" class="pin-num">5</text>
+    <text x="155" y="260" class="pin-name">D2</text>
+    <use href="#sym-nc" x="122" y="256"/>
+
+    <line x1="122" y1="286" x2="148" y2="286" class="pin-stub"/>
+    <text x="135" y="282" text-anchor="middle" class="pin-num">6</text>
+    <text x="155" y="290" class="pin-name">D3</text>
+    <use href="#sym-nc" x="122" y="286"/>
+
+    <line x1="122" y1="316" x2="148" y2="316" class="pin-stub"/>
+    <text x="135" y="312" text-anchor="middle" class="pin-num">7</text>
+    <text x="155" y="320" class="pin-name">D4</text>
+    <use href="#sym-nc" x="122" y="316"/>
+
+    <line x1="122" y1="346" x2="148" y2="346" class="pin-stub"/>
+    <text x="135" y="342" text-anchor="middle" class="pin-num">8</text>
+    <text x="155" y="350" class="pin-name">D5</text>
+    <use href="#sym-nc" x="122" y="346"/>
+
+    <line x1="122" y1="376" x2="148" y2="376" class="pin-stub"/>
+    <text x="135" y="372" text-anchor="middle" class="pin-num">9</text>
+    <text x="155" y="380" class="pin-name">D6</text>
+    <use href="#sym-nc" x="122" y="376"/>
+
+    <line x1="122" y1="406" x2="148" y2="406" class="pin-stub"/>
+    <text x="135" y="402" text-anchor="middle" class="pin-num">10</text>
+    <text x="155" y="410" class="pin-name">D7</text>
+    <use href="#sym-nc" x="122" y="406"/>
+
+    <line x1="122" y1="436" x2="148" y2="436" class="pin-stub"/>
+    <text x="135" y="432" text-anchor="middle" class="pin-num">11</text>
+    <text x="155" y="440" class="pin-name">D8</text>
+    <use href="#sym-nc" x="122" y="436"/>
+
+    <line x1="122" y1="466" x2="148" y2="466" class="pin-stub"/>
+    <text x="135" y="462" text-anchor="middle" class="pin-num">12</text>
+    <text x="155" y="470" class="pin-name">D9</text>
+    <use href="#sym-nc" x="122" y="466"/>
+
+    <line x1="122" y1="496" x2="148" y2="496" class="pin-stub"/>
+    <text x="135" y="492" text-anchor="middle" class="pin-num">13</text>
+    <text x="155" y="500" class="pin-name">D10</text>
+    <use href="#sym-nc" x="122" y="496"/>
+
+    <line x1="122" y1="526" x2="148" y2="526" class="pin-stub"/>
+    <text x="135" y="522" text-anchor="middle" class="pin-num">14</text>
+    <text x="155" y="530" class="pin-name">D11</text>
+    <use href="#sym-nc" x="122" y="526"/>
+
+    <line x1="122" y1="556" x2="148" y2="556" class="pin-stub"/>
+    <text x="135" y="552" text-anchor="middle" class="pin-num">15</text>
+    <text x="155" y="560" class="pin-name">D12</text>
+    <use href="#sym-nc" x="122" y="556"/>
+
+    <!-- RIGHT PINS 30..16 -->
+    <line x1="372" y1="136" x2="398" y2="136" class="pin-stub"/>
+    <text x="385" y="132" text-anchor="middle" class="pin-num">30</text>
+    <text x="365" y="140" text-anchor="end" class="pin-name">VIN</text>
+
+    <line x1="372" y1="166" x2="398" y2="166" class="pin-stub"/>
+    <text x="385" y="162" text-anchor="middle" class="pin-num">29</text>
+    <text x="365" y="170" text-anchor="end" class="pin-name">GND</text>
+
+    <line x1="372" y1="196" x2="398" y2="196" class="pin-stub"/>
+    <text x="385" y="192" text-anchor="middle" class="pin-num">28</text>
+    <text x="365" y="200" text-anchor="end" class="pin-name" text-decoration="overline">RESET</text>
+    <use href="#sym-nc" x="398" y="196"/>
+
+    <line x1="372" y1="226" x2="398" y2="226" class="pin-stub"/>
+    <text x="385" y="222" text-anchor="middle" class="pin-num">27</text>
+    <text x="365" y="230" text-anchor="end" class="pin-name">+5V</text>
+
+    <line x1="372" y1="256" x2="398" y2="256" class="pin-stub"/>
+    <text x="385" y="252" text-anchor="middle" class="pin-num">26</text>
+    <text x="365" y="260" text-anchor="end" class="pin-name">A7</text>
+    <use href="#sym-nc" x="398" y="256"/>
+
+    <line x1="372" y1="286" x2="398" y2="286" class="pin-stub"/>
+    <text x="385" y="282" text-anchor="middle" class="pin-num">25</text>
+    <text x="365" y="290" text-anchor="end" class="pin-name">A6</text>
+    <use href="#sym-nc" x="398" y="286"/>
+
+    <line x1="372" y1="316" x2="398" y2="316" class="pin-stub"/>
+    <text x="385" y="312" text-anchor="middle" class="pin-num">24</text>
+    <text x="365" y="320" text-anchor="end" class="pin-name">A5/SCL</text>
+    <use href="#sym-nc" x="398" y="316"/>
+
+    <line x1="372" y1="346" x2="398" y2="346" class="pin-stub"/>
+    <text x="385" y="342" text-anchor="middle" class="pin-num">23</text>
+    <text x="365" y="350" text-anchor="end" class="pin-name">A4/SDA</text>
+    <use href="#sym-nc" x="398" y="346"/>
+
+    <line x1="372" y1="376" x2="398" y2="376" class="pin-stub"/>
+    <text x="385" y="372" text-anchor="middle" class="pin-num">22</text>
+    <text x="365" y="380" text-anchor="end" class="pin-name">A3</text>
+    <use href="#sym-nc" x="398" y="376"/>
+
+    <line x1="372" y1="406" x2="398" y2="406" class="pin-stub"/>
+    <text x="385" y="402" text-anchor="middle" class="pin-num">21</text>
+    <text x="365" y="410" text-anchor="end" class="pin-name">A2</text>
+    <use href="#sym-nc" x="398" y="406"/>
+
+    <line x1="372" y1="436" x2="398" y2="436" class="pin-stub"/>
+    <text x="385" y="432" text-anchor="middle" class="pin-num">20</text>
+    <text x="365" y="440" text-anchor="end" class="pin-name">A1</text>
+    <use href="#sym-nc" x="398" y="436"/>
+
+    <line x1="372" y1="466" x2="398" y2="466" class="pin-stub"/>
+    <text x="385" y="462" text-anchor="middle" class="pin-num">19</text>
+    <text x="365" y="470" text-anchor="end" class="pin-name">A0</text>
+
+    <line x1="372" y1="496" x2="398" y2="496" class="pin-stub"/>
+    <text x="385" y="492" text-anchor="middle" class="pin-num">18</text>
+    <text x="365" y="500" text-anchor="end" class="pin-name">AREF</text>
+    <use href="#sym-nc" x="398" y="496"/>
+
+    <line x1="372" y1="526" x2="398" y2="526" class="pin-stub"/>
+    <text x="385" y="522" text-anchor="middle" class="pin-num">17</text>
+    <text x="365" y="530" text-anchor="end" class="pin-name">+3V3</text>
+    <use href="#sym-nc" x="398" y="526"/>
+
+    <line x1="372" y1="556" x2="398" y2="556" class="pin-stub"/>
+    <text x="385" y="552" text-anchor="middle" class="pin-num">16</text>
+    <text x="365" y="560" text-anchor="end" class="pin-name">D13</text>
+    <use href="#sym-nc" x="398" y="556"/>
+  </g>
+
+  <!-- ==================== SW1: ON/OFF SPST SWITCH ==================== -->
+  <g id="sw1">
+    <text x="586" y="102" text-anchor="middle" class="ref">SW1</text>
+    <text x="586" y="116" text-anchor="middle" class="val">SW_SPST (ON/OFF)</text>
+
+    <line x1="540" y1="136" x2="564" y2="136" class="pin-stub"/>
+    <text x="551" y="131" text-anchor="middle" class="pin-num">1</text>
+    <circle cx="567" cy="136" r="3" fill="#ffffff" stroke="#840000" stroke-width="1.6"/>
+
+    <line x1="570" y1="134" x2="604" y2="122" stroke="#840000" stroke-width="1.8" stroke-linecap="round"/>
+
+    <circle cx="605" cy="136" r="3" fill="#ffffff" stroke="#840000" stroke-width="1.6"/>
+    <line x1="608" y1="136" x2="632" y2="136" class="pin-stub"/>
+    <text x="621" y="131" text-anchor="middle" class="pin-num">2</text>
+
+    <text x="586" y="158" text-anchor="middle" class="sub-note">(integrated in holder)</text>
+  </g>
+
+  <!-- ==================== BT1: 2xCR2032 BATTERY HOLDER ==================== -->
+  <g id="bt1">
+    <text x="778" y="176" class="ref">BT1</text>
+    <text x="778" y="193" class="val">2×CR2032 (6V)</text>
+    <text x="778" y="209" class="sub-note">Enclosed holder,</text>
+    <text x="778" y="222" class="sub-note">2×3 V cells in series</text>
+
+    <line x1="742" y1="150" x2="742" y2="174" class="pin-stub"/>
+    <text x="733" y="164" text-anchor="end" class="pin-num">1</text>
+    <text x="752" y="168" class="pin-num">+</text>
+
+    <line x1="724" y1="174" x2="760" y2="174" stroke="#840000" stroke-width="1.8"/>
+    <line x1="732" y1="184" x2="752" y2="184" stroke="#840000" stroke-width="3.2"/>
+    <line x1="742" y1="184" x2="742" y2="198" stroke="#840000" stroke-width="1.4"/>
+
+    <line x1="724" y1="198" x2="760" y2="198" stroke="#840000" stroke-width="1.8"/>
+    <line x1="732" y1="208" x2="752" y2="208" stroke="#840000" stroke-width="3.2"/>
+
+    <line x1="742" y1="208" x2="742" y2="234" class="pin-stub"/>
+    <text x="733" y="226" text-anchor="end" class="pin-num">2</text>
+    <text x="752" y="226" class="pin-num">−</text>
+  </g>
+
+  <!-- ==================== U2: FSR402 / RFP602 BREAKOUT MODULE ==================== -->
+  <g id="u2-module">
+    <text x="574" y="362" class="ref">U2</text>
+    <text x="602" y="362" class="val">RFP602_Module</text>
+
+    <rect x="574" y="370" width="172" height="154" class="body"/>
+    <text x="660" y="438" text-anchor="middle" class="sub-note">Voltage Conv. &amp;</text>
+    <text x="660" y="452" text-anchor="middle" class="sub-note">Comparator Module</text>
+    <text x="660" y="468" text-anchor="middle" class="sub-note">(FSR402 / RFP602)</text>
+
+    <!-- Left Pins -->
+    <line x1="548" y1="396" x2="574" y2="396" class="pin-stub"/>
+    <text x="561" y="392" text-anchor="middle" class="pin-num">3</text>
+    <text x="581" y="400" class="pin-name">VCC</text>
+
+    <line x1="548" y1="431" x2="574" y2="431" class="pin-stub"/>
+    <text x="561" y="427" text-anchor="middle" class="pin-num">5</text>
+    <text x="581" y="435" class="pin-name">DO</text>
+    <use href="#sym-nc" x="548" y="431"/>
+
+    <line x1="548" y1="466" x2="574" y2="466" class="pin-stub"/>
+    <text x="561" y="462" text-anchor="middle" class="pin-num">6</text>
+    <text x="581" y="470" class="pin-name">AO</text>
+
+    <line x1="548" y1="501" x2="574" y2="501" class="pin-stub"/>
+    <text x="561" y="497" text-anchor="middle" class="pin-num">4</text>
+    <text x="581" y="505" class="pin-name">GND</text>
+
+    <!-- Right Pins -->
+    <line x1="746" y1="414" x2="772" y2="414" class="pin-stub"/>
+    <text x="759" y="410" text-anchor="middle" class="pin-num">1</text>
+    <text x="739" y="418" text-anchor="end" class="pin-name">IN1</text>
+
+    <line x1="746" y1="488" x2="772" y2="488" class="pin-stub"/>
+    <text x="759" y="484" text-anchor="middle" class="pin-num">2</text>
+    <text x="739" y="492" text-anchor="end" class="pin-name">IN2</text>
+  </g>
+
+  <!-- ==================== R1: RFP602 FORCE SENSOR (Device:R_Variable) ==================== -->
+  <g id="r1-fsr">
+    <text x="904" y="440" class="ref">R1</text>
+    <text x="904" y="456" class="val">RFP602</text>
+    <text x="904" y="471" class="sub-note">FSR 0–1 kg</text>
+
+    <line x1="876" y1="414" x2="876" y2="428" class="pin-stub"/>
+    <text x="868" y="424" text-anchor="end" class="pin-num">1</text>
+
+    <rect x="866" y="428" width="20" height="46" class="body"/>
+
+    <line x1="856" y1="466" x2="896" y2="434" stroke="#840000" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="897,433 889,435 894,441" fill="#840000"/>
+
+    <line x1="876" y1="474" x2="876" y2="488" class="pin-stub"/>
+    <text x="868" y="486" text-anchor="end" class="pin-num">2</text>
+  </g>
+</svg>
