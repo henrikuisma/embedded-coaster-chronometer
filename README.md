@@ -2,6 +2,10 @@
 
 *Centisecond-resolution hydration telemetry for rigorously unscientific benchmarks.*
 
+<p align="center">
+  <img src="docs/coaster-demo.jpg" alt="Embedded Coaster Chronometer armed at 00:00:00 beneath a glass of water" width="420" />
+</p>
+
 Embedded Coaster Chronometer is a bare-metal timing instrument disguised as an ordinary coaster. Place a beverage container on the coaster to arm and zero the timer, lift it to begin measurement, and set it back down to freeze the elapsed time on the OLED display—persisting long enough for peer review and independent witness verification.
 
 Built out of pure academic curiosity to measure container-to-coaster turnaround time, fluid-transfer throughput, and the statistically significant effect of an encouraging audience on hydration efficiency. Optimized for standard 330 ml cylindrical test vessels, though compatible with most desktop labware.
@@ -93,6 +97,7 @@ All thresholds and hardware options live in [`include/config.h`](include/config.
 ├── .github/workflows/
 │   └── ci.yml                  # Native unit tests + AVR cross-compile CI
 ├── docs/
+│   ├── coaster-demo.jpg        # Finished walnut coaster prototype
 │   └── wiring-diagram.svg      # Pin-level wiring schematic
 ├── include/
 │   └── config.h                # Hardware, timing, and calibration parameters
